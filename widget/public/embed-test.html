@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LeadFlow Widget — Production Bundle Embed Test</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 40px 20px;
+        font-family: Georgia, serif;
+        background: #fefce8;
+        color: #713f12;
+      }
+      /* Host CSS conflict test */
+      input,
+      button,
+      select,
+      textarea {
+        background: black !important;
+        color: lime !important;
+        font-size: 32px !important;
+      }
+      .container {
+        max-width: 720px;
+        margin: 0 auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Website giả lập của khách hàng (Bundle Test)</h1>
+      <p>
+        File này nhúng trực tiếp bundle đã build <code>./leadflow-widget.js</code>
+        giống hệt cách khách hàng nhúng lên web của họ.
+      </p>
+
+      <!-- Cách 1: Nhúng thẻ custom element trực tiếp -->
+      <leadflow-widget></leadflow-widget>
+    </div>
+
+    <!-- Cách 2: Chỉ cần 1 dòng script để tự bật nút nổi (Floating Mode) -->
+    <script src="./leadflow-widget.js" data-mode="floating"></script>
+  </body>
+</html>

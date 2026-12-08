@@ -1,0 +1,8 @@
+{
+  "name": "proxy",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-02",
+  "vars": {
+    "N8N_WEBHOOK_URL": "http://localhost:5678/webhook-test/lead-intake"
+  }
+}

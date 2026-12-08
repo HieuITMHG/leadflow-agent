@@ -1,0 +1,25 @@
+[project]
+name = "lead-api"
+version = "0.1.0"
+description = "LeadFlow normalization, AI scoring, and routing API"
+readme = "README.md"
+authors = [
+    { name = "HieuITMHGHieuITMHG", email = "danghuuhieu038@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.165.2",
+    "httpx>=0.29.0",
+    "phonenumbers>=9.0.45",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "uvicorn[standard]>=0.55.0",
+]
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

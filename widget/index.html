@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LeadFlow Widget — Standalone Dev & CSS Isolation Test</title>
+    <style>
+      /*
+        Cố tình viết CSS "phá giao diện" ở trang host để chứng minh
+        Shadow DOM của <leadflow-widget> hoàn toàn không bị conflict CSS!
+      */
+      * {
+        font-family: 'Comic Sans MS', cursive, serif;
+      }
+      body {
+        margin: 0;
+        padding: 32px 20px 100px;
+        background: #f1f5f9;
+        color: #1e293b;
+        text-align: center;
+      }
+      input,
+      select,
+      textarea,
+      button {
+        background: #ff00aa !important;
+        color: #ffff00 !important;
+        border: 5px dashed #00ff00 !important;
+        font-size: 28px !important;
+        border-radius: 0 !important;
+      }
+      label {
+        color: red !important;
+        text-transform: uppercase !important;
+      }
+
+      /* Layout của riêng trang test */
+      .demo-shell {
+        max-width: 900px;
+        margin: 0 auto;
+        text-align: left;
+      }
+      .demo-banner {
+        background: #0f172a;
+        color: #f8fafc;
+        padding: 20px 24px;
+        border-radius: 12px;
+        margin-bottom: 24px;
+        font-family: system-ui, sans-serif;
+      }
+      .demo-banner h1 {
+        margin: 0 0 6px;
+        font-size: 20px;
+      }
+      .demo-banner p {
+        margin: 0;
+        font-size: 14px;
+        color: #cbd5e1;
+      }
+      .demo-log {
+        margin-top: 24px;
+        background: #0f172a;
+        color: #86efac;
+        padding: 16px;
+        border-radius: 10px;
+        font-family: monospace;
+        font-size: 13px;
+        white-space: pre-wrap;
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-shell">
+      <div class="demo-banner">
+        <h1>LeadFlow B2B Widget — Trang test độc lập (Dev Mode)</h1>
+        <p>
+          Trang này cố tình áp dụng CSS xung đột mạnh (input nền hồng, chữ vàng,
+          font Comic Sans, border 5px) để kiểm chứng widget chạy trong Shadow
+          DOM không hề bị ảnh hưởng.
+        </p>
+      </div>
+
+      <!-- 1. Nhúng trực tiếp (Inline Mode) -->
+      <leadflow-widget></leadflow-widget>
+
+      <!-- Log sự kiện khi submit thành công -->
+      <pre id="event-log" class="demo-log"></pre>
+    </div>
+
+    <!-- 2. Chế độ nút nổi góc dưới bên phải (Floating Mode) -->
+    <leadflow-widget
+      mode="floating"
+      launcher-text="Tư vấn doanh nghiệp"
+      accent-color="#0f766e"
+    ></leadflow-widget>
+
+    <script type="module" src="/src/widget.jsx"></script>
+    <script>
+      document.addEventListener('leadflow:submitted', (e) => {
+        const log = document.getElementById('event-log');
+        log.style.display = 'block';
+        log.textContent =
+          'Event leadflow:submitted:\n' + JSON.stringify(e.detail, null, 2);
+      });
+    </script>
+  </body>
+</html>
