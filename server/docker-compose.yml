@@ -108,6 +108,7 @@ services:
     volumes:
       - ./api/app:/app/app
       - ./api/tests:/app/tests
+      - ./api/icp_rules.yml:/app/icp_rules.yml:ro
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
     ports:
       - "127.0.0.1:8000:8000"

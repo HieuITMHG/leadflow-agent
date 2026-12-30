@@ -1,0 +1,8 @@
+company:
+    - location
+    - size
+    - situation that make it buy
+
+who owns the problems and who signs:
+
+

@@ -13,5 +13,6 @@ COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen
 
 COPY ./app ./app
+COPY ./icp_rules.yml ./icp_rules.yml
 
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

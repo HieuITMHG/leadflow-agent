@@ -1,0 +1,104 @@
+version: "1.0"
+max_score: 100
+
+description: >
+  Ideal Customer Profile (ICP) for B2B lead scoring. Best-fit customers are
+  growing technology, SaaS, software, IT services, martech, or digital agency
+  companies (ideally 20-250 employees, peak 50-100) located in Southeast Asia
+  or broader Asia, where a founder, C-level executive, or Sales/Growth/RevOps
+  leader submits a work email with clear buying urgency, demo/pricing request,
+  or well-defined operational pain points.
+
+tiers:
+  hot: 75          # >= 75: Immediate sales outreach / priority routing
+  warm: 45         # 45-74: Qualified lead, standard sales follow-up
+  cold: 20         # 20-44: Low fit or early stage, nurture sequence
+  disqualified: 0  # < 20, invalid contact, or spam/irrelevant
+
+disqualifiers:
+  require_valid_contact: true
+  spam_intents:
+    - "irrelevant_or_spam"
+
+icp:
+  company:
+    size: # max: 20
+      "50-100": 20
+      "20-49": 14
+      "101-250": 14
+      "11-19": 6
+      "251-500": 6
+      "1-10": 0
+      ">500": 0
+      "unknown": 0
+
+    geography: # max: 10
+      "vietnam": 10
+      "singapore": 10
+      "thailand": 10
+      "indonesia": 10
+      "malaysia": 10
+      "philippines": 10
+      "japan": 8
+      "south_korea": 8
+      "india": 8
+      "other_asia": 6
+      "outside_asia": 0
+      "unknown": 0
+
+    field: # max: 15
+      "technology": 15
+      "saas": 15
+      "software_development": 15
+      "it_services": 12
+      "martech": 12
+      "digital_agency": 12
+      "fintech": 10
+      "edtech": 10
+      "ecommerce": 8
+      "b2b_services": 8
+      "other": 2
+      "unknown": 0
+
+  contact:
+    job_title: # max: 20
+      "ceo": 20
+      "founder": 20
+      "co_founder": 20
+      "managing_director": 20
+      "coo": 20
+      "cro": 20
+      "vp_of_sales": 20
+      "head_of_sales": 20
+      "head_of_growth": 18
+      "revops_manager": 18
+      "sales_manager": 15
+      "head_of_marketing": 14
+      "growth_manager": 14
+      "operations_manager": 12
+      "automation_lead": 12
+      "product_manager": 10
+      "executive": 6
+      "engineer": 2
+      "hr_admin_accountant": 0
+      "intern_student_freelancer": 0
+      "unknown": 0
+
+    is_free_email: # max: 5
+      false: 5
+      true: 0
+
+  source: # max: 10
+    "booking_land": 10
+    "webform": 6
+    "ads": 3
+    "unknown": 0
+
+  intent: # max: 20
+    "high_urgency_buy": 20
+    "demo_or_pricing_request": 16
+    "clear_pain_point": 12
+    "general_inquiry": 6
+    "low_or_unclear": 2
+    "irrelevant_or_spam": 0
+    "unknown": 0
